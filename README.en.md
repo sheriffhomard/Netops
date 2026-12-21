@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.6.0--PROD-00e5ff?style=for-the-badge&logo=fastapi&logoColor=black" alt="Version 2.6.0" />
+  <img src="https://img.shields.io/badge/Version-v2.7.2--PROD-00e5ff?style=for-the-badge&logo=fastapi&logoColor=black" alt="Version 2.7.2" />
   <img src="https://img.shields.io/badge/Languages-EN%20%F0%9F%87%AC%F0%9F%87%A7%20%7C%20FR%20%F0%9F%87%AB%F0%9F%87%B7-00daf3?style=for-the-badge&logo=google-translate&logoColor=black" alt="Bilingual EN FR" />
   <img src="https://img.shields.io/badge/PWA-Installable-4edea3?style=for-the-badge&logo=pwa&logoColor=black" alt="PWA Ready" />
   <img src="https://img.shields.io/badge/Theme-Dark%20%7C%20Light-ffd700?style=for-the-badge&logo=color-switch&logoColor=black" alt="Dark and Light Theme" />
@@ -68,18 +68,17 @@ The screenshots below showcase the actual, production-ready interface of NetOps 
 
 ## 📑 Table of Contents
 
+- [📸 Application Visual Gallery — Actual & Updated Screen Previews](#-application-visual-gallery--actual--updated-screen-previews)
 - [🌟 General Overview](#-general-overview)
 - [🚀 Public Landing Page Showcase & Route Separation (`/` & `/app`)](#-public-landing-page-showcase--route-separation----app)
-- [🌍 Release v2.6.0: Complete Bilingual Internationalization (FR / EN)](#-release-v260-complete-bilingual-internationalization-fr--en)
-- [📱 Ergonomics, Themes & Background Updates](#-ergonomics-themes--background-updates)
+- [🌍 Complete Bilingual Internationalization (FR / EN)](#-complete-bilingual-internationalization-fr--en)
+- [📱 Release v2.5.0: Navigation & Background Updates](#-release-v250-navigation--background-updates)
 - [📦 1-Click PWA Desktop & Mobile Installation](#-1-click-pwa-desktop--mobile-installation)
-- [✨ Architecture & Categorized Navigation](#-architecture--categorized-navigation)
-- [⚖️ Legal Framework, Non-Affiliation & Data Disclaimer](#-legal-framework-non-affiliation--data-disclaimer)
+- [⚖️ Legal Framework, Non-Affiliation & Data Disclaimer](#️-legal-framework-non-affiliation--data-disclaimer)
 - [💡 Contextual Tooltips & Beginner Guidance](#-contextual-tooltips--beginner-guidance)
 - [🏆 Supported Certification Tracks & Blueprint Scope](#-supported-certification-tracks--blueprint-scope)
-- [🧠 Leitner SRS Flashcards Engine](#-leitner-srs-flashcards-engine)
-- [🔬 Proctor Exam Simulator & Cisco IOS-XE Virtual Lab](#-proctor-exam-simulator--cisco-ios-xe-virtual-lab)
 - [🛠️ Tech Stack & Deployment](#️-tech-stack--deployment)
+- [🌐 i18n Contribution Guide & Pedagogical Policy](#-i18n-contribution-guide--pedagogical-policy)
 
 ---
 
@@ -101,6 +100,7 @@ NetOps Academy incorporates a **modern, high-fidelity public landing page showca
   - **Hero Section**: Official tagline, core curriculum statistics (2,900+ flashcards, 102 exam questions, Cisco CLI, 100% PWA), and prominent Launch button.
   - **Interactive Network Topology & Telemetry**: Dynamic SVG architecture schematic (Tier-1 Transit WAN BGP, NGFW-HA Cluster, Core L3 Backbone OSPF, Spine-Leaf VLAN access) with live telemetry inspection on click.
   - **Interactive Sandbox**: In-page live testing of simulated Cisco IOS-XE CLI, Leitner 3D spaced flashcard with RFC citations, and CIDR/VLSM subnet calculator.
+  - **Interactive Screenshots Gallery (`#screenshots`)**: `ScreenshotsGallery.tsx` with reactive tabs, thumbnail strip, and fullscreen modal covering the 5 main views.
   - **Verifiable Curriculum Matrix**: 6 technical pillars covering fundamental OSI/TCP-IP models, 802.1Q switching, dynamic routing protocols, network security, and hybrid cloud interconnects.
   - **Four-Stage Learning Path**: Learn, Practice, Evaluate, Improve.
   - **Bilingual Experience & Multi-Device Responsive PWA**: Instant zero-reload French/English toggling and desktop/tablet/mobile layouts.
@@ -115,7 +115,7 @@ NetOps Academy incorporates a **modern, high-fidelity public landing page showca
 
 ---
 
-## 🌍 Release v2.6.0: Complete Bilingual Internationalization (FR / EN)
+## 🌍 Complete Bilingual Internationalization (FR / EN)
 
 NetOps Academy is now **fully bilingual** (French 🇫🇷 and English 🇬🇧) across all modules, preserving operational technical rigor and zero user-state friction.
 
@@ -133,7 +133,7 @@ NetOps Academy is now **fully bilingual** (French 🇫🇷 and English 🇬🇧)
 - **Persistent Preferences**: Language selection is saved to `localStorage` (`netops_lang`) and synchronizes `<html lang="...">`.
 
 ### 2. 📚 Modular i18n Architecture
-Built on `i18next` and `react-i18next` with 10 dedicated domain namespaces per language (`/src/i18n/locales/{fr,en}/`):
+Built on `i18next` and `react-i18next` with **11 dedicated domain namespaces** per language (`/src/i18n/locales/{fr,en}/`, **567 FR / 567 EN keys** with strict 1:1 parity):
 - `common.json`: Universal actions, badges, certification tracks, metric units, themes, and PWA prompts.
 - `navigation.json`: Categorized navigation tabs, tooltips, and breadcrumbs.
 - `dashboard.json`: Session telemetry, readiness radar, Leitner stats, and analytics metrics.
@@ -144,6 +144,7 @@ Built on `i18next` and `react-i18next` with 10 dedicated domain namespaces per l
 - `encyclopedia.json`: Hybrid cloud topologies, ASCII routing diagrams, and cloud matrix comparison.
 - `settings.json`: System release metadata, background updater, 5-clause legal disclaimers, and CIDR/VLSM calculator.
 - `errors.json`: Network diagnostics and RFC error status messages.
+- `landing.json`: Public showcase, hero section, curriculum, interactive sandbox, and screenshots gallery (`163 keys`).
 
 ### 3. 🎯 Technical Content Standard & Fallback Strategy
 - **Exact Industry CLI Commands**: Official syntax for Cisco IOS-XE (`show ip interface brief`, `ip route 0.0.0.0 0.0.0.0`, `ping`), Palo Alto PAN-OS, and Fortinet FortiOS remains strictly uncompromised.
@@ -169,9 +170,9 @@ Built on `i18next` and `react-i18next` with 10 dedicated domain namespaces per l
 
 ### 2. ⚙️ System Settings & Automated Background Updates
 - **Full Release Metadata**:
-  - 📅 **Official Release Date**: November 2, 2026.
-  - 🕒 **Last Checked Timestamp**: Formatted dynamically (e.g., *Nov 2, 2026, 6:45:10 PM*).
-  - 🏷️ **Active Build**: `v2.6.0-PROD (Enterprise NOC)`.
+  - 📅 **Runtime Build Release Date**: November 4, 2026 (`public/version.json`).
+  - 🕒 **Last Checked Timestamp**: Formatted dynamically (e.g., *Nov 4, 2026, 6:45:10 PM*).
+  - 🏷️ **Active Runtime Version**: `v2.6.0` (`package.json`, `public/version.json`, Service Worker cache `netops-v2.6.0`; documentation/showcase release `v2.7.1` / `v2.7.2`).
 - **"Check for updates" Button**: Triggers an asset manifest check and updates verification timestamps.
 - **"Force update" Button**: Flushes all CacheStorage and Service Worker instances and refreshes pristine assets.
 - **Background Auto-Updater Service**: Periodic background service checks for new versions every 15 minutes, caches assets silently, and informs the engineer without disrupting active exams.
@@ -231,9 +232,10 @@ Every technical field and action features explanatory micro-tooltips (`<Tooltip>
 ## 🛠️ Tech Stack & Deployment
 
 - **Frontend**: React 19, TypeScript 5.8, Vite 6.2, Tailwind CSS v4.
-- **Internationalization**: i18next & react-i18next with 10 modular domain namespaces per locale (`common`, `dashboard`, `encyclopedia`, `errors`, `exams`, `flashcards`, `labs`, `navigation`, `settings`, `terminal`).
+- **Internationalization**: i18next & react-i18next with **11 modular domain namespaces** per locale (`common`, `dashboard`, `encyclopedia`, `errors`, `exams`, `flashcards`, `labs`, `landing`, `navigation`, `settings`, `terminal`) — **567 FR / 567 EN keys**, 35 scanned components (30 directly integrating i18n hooks).
 - **Persistence & Cloud**: Firebase Firestore SDK v12, Firebase Authentication.
-- **PWA**: Web App Manifest, Service Worker with Cache-First asset strategy.
+- **PWA**: Web App Manifest, Service Worker with Stale-While-Revalidate / Network-First strategy on `version.json`.
+- **Testing & CI**: Vitest, `@testing-library/react`, `jsdom` (6 test files / 29 tests), strict TypeScript (`npm run typecheck`), i18n audit (`npm run test:i18n`), and GitHub Actions CI (`.github/workflows/ci.yml`).
 - **Audio & Visuals**: Web Speech API (TTS), Canvas-Confetti, Material Symbols.
 
 ---

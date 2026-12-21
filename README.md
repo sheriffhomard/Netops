@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.6.0--PROD-00e5ff?style=for-the-badge&logo=fastapi&logoColor=black" alt="Version 2.6.0" />
+  <img src="https://img.shields.io/badge/Version-v2.7.2--PROD-00e5ff?style=for-the-badge&logo=fastapi&logoColor=black" alt="Version 2.7.2" />
   <img src="https://img.shields.io/badge/Langues-FR%20%F0%9F%87%AB%F0%9F%87%B7%20%7C%20EN%20%F0%9F%87%AC%F0%9F%87%A7-00daf3?style=for-the-badge&logo=google-translate&logoColor=black" alt="Bilingual FR EN" />
   <img src="https://img.shields.io/badge/PWA-Installable-4edea3?style=for-the-badge&logo=pwa&logoColor=black" alt="PWA Ready" />
   <img src="https://img.shields.io/badge/Theme-Dark%20%7C%20Light-ffd700?style=for-the-badge&logo=color-switch&logoColor=black" alt="Dark and Light Theme" />
@@ -68,18 +68,17 @@ L'ensemble des captures d'écran ci-dessous illustre l'interface réelle de NetO
 
 ## 📑 Sommaire
 
+- [📸 Galerie Visuelle de l'Application — Captures Écran Réelles & Actualisées](#-galerie-visuelle-de-lapplication--captures-écran-réelles--actualisées)
 - [🌟 Présentation Générale](#-présentation-générale)
 - [🚀 Nouvelle Landing Page Vitrine & Séparation des Routes (`/` & `/app`)](#-nouvelle-landing-page-vitrine--séparation-des-routes----app)
-- [🌍 Nouveautés v2.6.0 : Internationalisation Bilingue Intégrale (FR / EN)](#-nouveautés-v260--internationalisation-bilingue-intégrale-fr--en)
-- [📱 Ergonomie, Thèmes & Mises à Jour](#-ergonomie-thèmes--mises-à-jour)
+- [🌍 Internationalisation Bilingue Intégrale (FR / EN)](#-internationalisation-bilingue-intégrale-fr--en)
+- [📱 Nouveautés v2.5.0 : Ergonomie & Mises à Jour](#-nouveautés-v250--ergonomie--mises-à-jour)
 - [📦 Installation PWA 1-Clic](#-installation-pwa-1-clic)
-- [✨ Architecture & Navigation Catégorisée](#-architecture--navigation-catégorisée)
-- [⚖️ Cadre Légal, Non-Affiliation & Exonération](#-cadre-légal-non-affiliation--exonération)
+- [⚖️ Cadre Légal, Non-Affiliation & Exonération](#️-cadre-légal-non-affiliation--exonération)
 - [💡 Infobulles & Accompagnement Contextuel](#-infobulles--accompagnement-contextuel)
 - [🏆 Cursus & Certifications Pris en Charge](#-cursus--certifications-pris-en-charge)
-- [🧠 Moteur Flashcards SRS & Leitner 5 Boîtes](#-moteur-flashcards-srs--leitner-5-boîtes)
-- [🔬 Simulateur d'Examen & Lab Terminal IOS-XE](#-simulateur-dexamen--lab-terminal-ios-xe)
 - [🛠️ Stack Technique & Déploiement](#️-stack-technique--déploiement)
+- [🌐 Guide de Contribution i18n & Charte Pédagogique](#-guide-de-contribution-i18n--charte-pédagogique)
 
 ---
 
@@ -101,6 +100,7 @@ NetOps Academy intègre une **landing page vitrine moderne, épurée et technolo
   - **Hero Section** : titre d'accroche officiel, métriques clés (2 900+ fiches, 102 questions, terminal simulé, 100% PWA), et bouton principal d'accès direct.
   - **Topologie Réseau & Télémétrie Interactive** : schéma SVG dynamique d'architecture d'entreprise (Transit WAN Tier-1 BGP, Cluster Pare-feu NGFW-HA, Switch Core L3 Backbone OSPF et matrice Spine-Leaf VLAN) avec inspection de télémétrie au clic.
   - **Bac à Sable Interactif** : test direct et sans quitter la page du terminal Cisco IOS-XE simulé, d'une fiche SRS Leitner 3D avec référence RFC, et du calculateur de sous-réseaux CIDR / VLSM.
+  - **Galerie Interactive de Captures (`#screenshots`)** : composant `ScreenshotsGallery.tsx` avec onglets réactifs, miniatures cliquables et vue plein écran modale présentant les 5 écrans clés.
   - **Curriculum Réel** : cartographie des 6 domaines fondamentaux (Fondamentaux OSI/TCP-IP, Commutation & VLANs 802.1Q, Routage dynamique OSPF/BGP, Sécurité & Zero Trust, Interconnexions Cloud Direct Connect/ExpressRoute, Supervision NOC).
   - **Parcours Pédagogique en 4 Étapes** : Learn, Practice, Evaluate, Improve.
   - **Section Bilingue & Expérience Multi-Écrans** : démonstration du basculement instantané FR / EN et compatibilité Desktop, Tablette et Smartphone PWA.
@@ -113,7 +113,7 @@ NetOps Academy intègre une **landing page vitrine moderne, épurée et technolo
 
 ---
 
-## 🌍 Nouveautés v2.6.0 : Internationalisation Bilingue Intégrale (FR / EN)
+## 🌍 Internationalisation Bilingue Intégrale (FR / EN)
 
 NetOps Academy est désormais **entièrement bilingue** (Français 🇫🇷 et Anglais 🇬🇧) à travers l'ensemble de ses modules, sans compromis sur l'expérience technique ni sur la rigueur opérationnelle.
 
@@ -131,7 +131,7 @@ NetOps Academy est désormais **entièrement bilingue** (Français 🇫🇷 et A
 - **Persistance locale** : Choix mémorisé dans `localStorage` (`netops_lang`) avec synchronisation automatique de `<html lang="...">`.
 
 ### 2. 📚 Architecture des Espaces de Noms i18n
-Le système repose sur `i18next` et `react-i18next` avec 10 dictionnaires modulaires distincts par langue (`/src/i18n/locales/{fr,en}/`) :
+Le système repose sur `i18next` et `react-i18next` avec **11 dictionnaires modulaires distincts** par langue (`/src/i18n/locales/{fr,en}/`, **567 clés FR / 567 clés EN** en parité stricte 1:1) :
 - `common.json` : Actions universelles, statuts, niveaux de certification, métriques d'unités, thèmes et PWA.
 - `navigation.json` : Catégories hiérarchiques, labels de modules, descriptions et fil d'Ariane.
 - `dashboard.json` : Métriques de session, radar de faiblesse, boîtes Leitner et défi Chrono Blitz.
@@ -142,6 +142,7 @@ Le système repose sur `i18next` et `react-i18next` avec 10 dictionnaires modula
 - `encyclopedia.json` : Topologies hybrides, schémas ASCII et comparatif multi-cloud.
 - `settings.json` : Paramètres système, mentions légales en 5 clauses et calculateur CIDR/VLSM.
 - `errors.json` : Diagnostic réseau et codes d'erreur RFC.
+- `landing.json` : Vitrine publique, hero section, curriculum, bac à sable interactif et galerie de captures (`163 clés`).
 
 ### 3. 🎯 Précision Opérationnelle & Données Techniques
 - **Commandes CLI inchangées** : Les syntaxes exactes Cisco IOS-XE (`show ip interface brief`, `ip route 0.0.0.0 0.0.0.0`, `ping`), Palo Alto PAN-OS et Fortinet FortiOS restent strictement conformes aux normes industrielles dans les deux langues.
@@ -166,9 +167,9 @@ Le système repose sur `i18next` et `react-i18next` avec 10 dictionnaires modula
 
 ### 2. ⚙️ Menu Paramètres Système & Mises à Jour en Arrière-Plan
 - **Informations système complètes** :
-  - 📅 **Date de sortie officielle** : 2 novembre 2026.
-  - 🕒 **Date de la dernière vérification** : Horodatage précis en français (ex : *2 nov. 2026 à 18:45:10*).
-  - 🏷️ **Version active** : `v2.5.0-PROD (Enterprise NOC)`.
+  - 📅 **Date de sortie du build runtime** : 4 novembre 2026 (`public/version.json`).
+  - 🕒 **Date de la dernière vérification** : Horodatage précis en français (ex : *4 nov. 2026 à 18:45:10*).
+  - 🏷️ **Version active runtime** : `v2.6.0` (`package.json`, `public/version.json`, cache Service Worker `netops-v2.6.0` ; notes documentaires/vitrine `v2.7.1` / `v2.7.2`).
 - **Bouton « Vérifier les mises à jour »** : Déclenche un contrôle immédiat auprès du serveur d'assets et rafraîchit la date de contrôle.
 - **Bouton « Forcer la mise à jour »** : Purge l'ensemble des caches Service Worker / CacheStorage et actualise l'application sans données résiduelles.
 - **Système de mises à jour automatiques en arrière-plan** : Un service périodique interroge le manifest de version toutes les 15 minutes. Dès qu'un nouveau build est détecté, les assets sont mis en cache silencieusement en arrière-plan et l'utilisateur est notifié sans coupure de session.
@@ -229,9 +230,10 @@ Pour faciliter la prise en main par les **utilisateurs novices**, chaque écran 
 ## 🛠️ Stack Technique & Déploiement
 
 - **Frontend** : React 19, TypeScript 5.8, Vite 6.2, Tailwind CSS v4.
-- **Internationalisation (i18n)** : `i18next` & `react-i18next` avec 10 namespaces modulaires (`common`, `dashboard`, `encyclopedia`, `errors`, `exams`, `flashcards`, `labs`, `navigation`, `settings`, `terminal`).
+- **Internationalisation (i18n)** : `i18next` & `react-i18next` avec **11 namespaces modulaires** (`common`, `dashboard`, `encyclopedia`, `errors`, `exams`, `flashcards`, `labs`, `landing`, `navigation`, `settings`, `terminal`) — **567 clés FR / 567 clés EN**, 35 composants scannés (30 intégrant directement les hooks i18n).
 - **Persistance & Données** : Firebase Firestore SDK v12, Firebase Authentication.
-- **PWA** : Web App Manifest, Service Worker avec stratégie Cache-First / Network-First.
+- **PWA** : Web App Manifest, Service Worker avec stratégie Stale-While-Revalidate / Network-First sur `version.json`.
+- **Tests & Qualité** : Vitest, `@testing-library/react`, `jsdom` (6 fichiers / 29 tests), TypeScript strict (`npm run typecheck`), audit i18n (`npm run test:i18n`) et CI GitHub Actions (`.github/workflows/ci.yml`).
 - **Audio & Animations** : Web Speech API (TTS), Canvas-Confetti, Material Symbols.
 
 ---

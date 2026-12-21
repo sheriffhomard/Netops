@@ -2,6 +2,20 @@
 
 Toutes les modifications notables apportées au projet sont documentées dans ce fichier.
 
+## [2.7.2] — 2026-12-21
+
+### 📚 Synchronisation & Harmonisation de la Documentation (`README`, `README.en`, `CONTEXT`, `CHANGELOG`)
+- **`README.md` & `README.en.md`** :
+  - Mise à jour du badge de version (`v2.7.2-PROD`), du sommaire et de la section vitrine pour documenter la galerie interactive `ScreenshotsGallery` (`#screenshots`).
+  - Mise à jour du nombre de dictionnaires i18n (**11 namespaces** dont `landing.json`, **567 clés FR / 567 clés EN** en parité 1:1) et de la couverture des composants (35 scannés, 30 connectés directement aux hooks i18n).
+  - Ajout des métriques de tests & CI (Vitest 6 fichiers / 29 tests, `npm run test:i18n`, GitHub Actions).
+  - Clarification entre version runtime (`2.6.0` dans `package.json`, `public/version.json`, cache `netops-v2.6.0`) et notes de release documentaires.
+- **`CONTEXT.md`** :
+  - Ajout de la documentation architecturale de la landing page (`/` vs `/app`), des composants interactifs (`LandingHeader`, `InteractiveTopologyGraphic`, `InteractiveTerminalPreview`, `InteractiveFlashcardDemo`, `InteractiveSubnetWidget`, `ScreenshotsGallery`) et des actifs SEO (`robots.txt`, `sitemap.xml`, JSON-LD).
+  - Alignement exact des versions runtime (`2.6.0`, `4 novembre 2026`), de la liste des scripts `package.json`, des 6 fichiers de tests et de l'audit i18n (`npm run test:i18n`).
+
+---
+
 ## [2.7.1] — 2026-11-08
 
 ### 📸 Galerie Visuelle de Captures Réelles & Vitrine Landing Page Actualisée

@@ -33,6 +33,10 @@ L'arborescence est désormais catégorisée et accessible par trois points d'ent
   - **Accès Direct Vitrine & Présentation (Landing Page)** : Bannière supérieure dédiée avec icône `storefront` et carte dédiée dans la grille des outils rapides, permettant de basculer instantanément sur la page vitrine publique.
 - **Barre Inférieure Mobile (MobileBottomNav)** :
   - Ergonomie tactile pouce avec accès direct Accueil, Flashcards, Examens, Labs et tiroir complet Menu.
+- **Vitrine Publique & Séparation des Routes (`/` vs `/app`)** :
+  - `/` (ou `#/`) : `src/views/LandingPageView.tsx` avec `LandingHeader.tsx`, `InteractiveTopologyGraphic.tsx`, `InteractiveTerminalPreview.tsx`, `InteractiveFlashcardDemo.tsx`, `InteractiveSubnetWidget.tsx` et `ScreenshotsGallery.tsx` (onglets, miniatures, zoom plein écran).
+  - `/app` (ou `#/app`) : cockpit applicatif complet ; navigation bidirectionnelle sans rechargement via `history.pushState` / `popstate` préservant l'état React.
+  - Actifs SEO associés : `public/robots.txt`, `public/sitemap.xml` (alternances `xhtml:link`) et balisage Schema.org `WebApplication` JSON-LD dans `index.html`.
 
 ---
 
@@ -41,8 +45,8 @@ L'arborescence est désormais catégorisée et accessible par trois points d'ent
 Le système de cycle de vie logiciel est orchestré par `src/context/UpdateContext.tsx` et `/public/version.json` :
 
 - **Métadonnées Système** :
-  - `releaseDate` : 4 novembre 2026.
-  - `version` : 2.6.0-PROD.
+  - `releaseDate` runtime : `4 novembre 2026` (`public/version.json` & `src/context/UpdateContext.tsx`).
+  - `version` runtime : `2.6.0` (`package.json`, `public/version.json`, `UpdateContext.tsx` ; note : le message manuel dans `UpdateContext.tsx` affiche encore `v2.5.0` en dur, et le changelog/documentation suivent la série `v2.7.x`).
   - `lastCheckedDate` : Horodatage dynamique français mémorisé dans le stockage local.
 - **Mises à Jour en Arrière-Plan (Background Worker)** :
   - Intervalle périodique toutes les 15 minutes vérifiant la disponibilité d'une nouvelle version sans perturber un examen ou une session de terminal active.
@@ -111,6 +115,7 @@ Le système de cycle de vie logiciel est orchestré par `src/context/UpdateConte
 - **Actifs Visuels & Galerie Réelle (`public/screenshots/`)** :
   - Captures réelles et actualisées de la plateforme sans cadre : console NOC, simulateur d'examens proctorisé, terminal Cisco IOS-XE, flashcards Leitner SRS et vitrine publique.
   - Intégrées dans la galerie interactive de la landing page (`ScreenshotsGallery.tsx`) et documentées dans `README.md` et `README.en.md`.
+- **Couverture & Audit (`npm run test:i18n`)** : 35 composants/vues scannés, dont **30** intégrant directement les hooks i18n/langue (`LandingPageView`, `LandingHeader`, `ScreenshotsGallery` inclus), et 5 composants purement présentationnels.
 - **Préservation des Données Techniques** : Syntaxe exacte des commandes CLI (Cisco IOS-XE, Palo Alto PAN-OS, Fortinet FortiOS) et identifiants techniques stables pour les 2 900+ flashcards.
 
 ---
@@ -118,9 +123,10 @@ Le système de cycle de vie logiciel est orchestré par `src/context/UpdateConte
 ## 8. Automatisation, Qualité & Suite de Tests
 
 - **Framework de Tests Automatisés** : Vitest + `@testing-library/react` + `jsdom`.
-- **Scripts de Contrôle Qualité** :
-  - `npm run typecheck` : validation TypeScript stricte (`tsc --noEmit`).
-  - `npm run lint` : linter de conformité du codebase.
-  - `npm run test` : exécution des 29 tests unitaires et d'intégration (landing page, screenshots gallery, SRS Leitner, CIDR, scoring examen, parité bilingue, matrice de sécurité Firestore).
-  - `npm run test:i18n` : audit automatique de parité des dictionnaires (567 clés FR / 567 clés EN) et recensement exhaustif des contenus pédagogiques.
+- **Scripts de Contrôle Qualité (`package.json`)** :
+  - `npm run dev` / `npm run build` / `npm run preview` : cycle Vite.
+  - `npm run typecheck` & `npm run lint` : validation TypeScript stricte (`tsc --noEmit`).
+  - `npm run test` : 6 fichiers de tests (`bilingualPurity`, `examScoring`, `firestoreRulesLogic`, `landingPage`, `srsLeitner`, `utils`) — **29 tests unitaires et d'intégration**.
+  - `npm run test:coverage` : rapport de couverture Vitest.
+  - `npm run test:i18n` : audit automatique de parité des dictionnaires (**567 clés FR / 567 clés EN** sur 11 namespaces) et recensement exhaustif des contenus pédagogiques.
 - **Intégration Continue (CI)** : Workflow GitHub Actions `.github/workflows/ci.yml` exécutant le pipeline complet sur Node 20.
